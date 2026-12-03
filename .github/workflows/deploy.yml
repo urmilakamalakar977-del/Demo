@@ -9,5 +9,5 @@ jobs:
       - name: Print Hello World
         run: echo "Hello World"
   
-      - name: checkout code
-        run: ls -la
+      - name: List Files
+        run: echo ls -la
