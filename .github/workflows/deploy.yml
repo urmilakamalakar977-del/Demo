@@ -1,0 +1,10 @@
+name: Demo Deployment Workflow
+
+on: push
+
+jobs:
+  demo:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Print Hello World
+        run: echo "Hello World"
