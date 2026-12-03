@@ -8,6 +8,6 @@ jobs:
     steps:
       - name: Print Hello World
         run: echo "Hello World"
-    steps:
-        - name: checkout code
-          run: ls -la
+  
+      - name: checkout code
+        run: ls -la
