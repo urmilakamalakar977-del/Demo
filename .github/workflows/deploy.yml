@@ -10,7 +10,7 @@ jobs:
         run: echo "Hello World"
   
       - name: List Files
-        run: echo ls -la
+        run: ls -la
 
       - name: Print Current Directory
-        run: echo pwd
+        run: pwd
