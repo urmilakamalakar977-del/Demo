@@ -1,25 +1,39 @@
+
 ---
-# new testing document is created
+# Demo workflow to understand GitHub Actions triggers
+
 name: Demo Deployment
+
 on:
+  workflow_dispatch:
+
   schedule:
-    - cron: '0 0 * * *' 
+    - cron: '0 0 * * *'
+
   release:
     types: [published]
+
   issues:
     types: [opened]
+
   issue_comment:
     types: [created]
+
   fork:
-       
 
 jobs:
   demo:
     runs-on: ubuntu-latest
+
     steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
       - name: Print Hello World
         run: echo "Hello World"
+
       - name: List Files
         run: ls -la
+
       - name: Print Current Directory
         run: pwd
