@@ -2,7 +2,6 @@
 # new testing document is created
 name: Demo Deployment
 on:
-  push:
   pull_request:
     branches: [main]
 
