@@ -1,6 +1,7 @@
-name: Demo Deployment Workflow
-
-on: push
+---
+# new testing document is created
+name: Demo Deployment
+'on': push
 
 jobs:
   demo:
@@ -8,9 +9,7 @@ jobs:
     steps:
       - name: Print Hello World
         run: echo "Hello World"
-  
       - name: List Files
         run: ls -la
-
       - name: Print Current Directory
         run: pwd
