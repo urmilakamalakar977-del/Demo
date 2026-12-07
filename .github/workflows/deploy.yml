@@ -1,6 +1,10 @@
 name: Demo Deployment Workflow
 
-on: push
+on:
+  workflow_dispatch:
+  push:
+  pull_request:
+    branches: [Development]
 
 jobs:
   demo:
