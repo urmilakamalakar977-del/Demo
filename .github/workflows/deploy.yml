@@ -2,10 +2,8 @@
 # new testing document is created
 name: Demo Deployment
 on:
-  workflow_dispatch:
-  pull_request:
-    branches: [main]
-
+  schedule:
+    - cron: '0 0 * * *' 
 jobs:
   demo:
     runs-on: ubuntu-latest
