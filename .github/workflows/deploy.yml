@@ -1,39 +1,86 @@
 
----
-# Demo workflow to understand GitHub Actions triggers
+# ---
+# # Demo workflow to understand GitHub Actions triggers
 
-name: Demo Deployment
+# name: Demo Deployment
+
+# on:
+#   workflow_dispatch:
+
+#   schedule:
+#     - cron: '0 0 * * *'
+
+#   release:
+#     types: [published]
+
+#   issues:
+#     types: [opened]
+
+#   issue_comment:
+#     types: [created]
+
+#   fork:
+
+# jobs:
+#   demo:
+#     runs-on: ubuntu-latest
+
+#     steps:
+#       - name: Checkout Repository
+#         uses: actions/checkout@v4
+
+#       - name: Print Hello World
+#         run: echo "Hello World"
+
+#       - name: List Files
+#         run: ls -la
+
+#       - name: Print Current Directory
+#         run: pwd
+
+
+name: Deploy HTML to AWS EC2
 
 on:
+  push:
+    branches:
+      - main
+
   workflow_dispatch:
 
-  schedule:
-    - cron: '0 0 * * *'
-
-  release:
-    types: [published]
-
-  issues:
-    types: [opened]
-
-  issue_comment:
-    types: [created]
-
-  fork:
-
 jobs:
-  demo:
+  deploy:
+    name: Deploy to EC2
     runs-on: ubuntu-latest
 
     steps:
       - name: Checkout Repository
         uses: actions/checkout@v4
 
-      - name: Print Hello World
-        run: echo "Hello World"
+      - name: Copy index.html to EC2
+        uses: appleboy/scp-action@v0.1.7
+        with:
+          host: ${{ secrets.EC2_HOST }}
+          username: ${{ secrets.EC2_USERNAME }}
+          key: ${{ secrets.EC2_SSH_KEY }}
+          source: "index.html"
+          target: "/tmp/"
 
-      - name: List Files
-        run: ls -la
-
-      - name: Print Current Directory
-        run: pwd
+      - name: Move file to web directory
+        uses: appleboy/ssh-action@v1.2.0
+        with:
+          host: ${{ secrets.EC2_HOST }}
+          username: ${{ secrets.EC2_USERNAME }}
+          key: ${{ secrets.EC2_SSH_KEY }}
+          script: |
+            sudo mv /tmp/index.html /var/www/index.html
+            sudo chmod 644 /var/www/index.html'
+      - name: Restart Nginx Server
+        uses: appleboy/ssh-action@v1.2.0
+        with:
+          host: ${{ secrets.EC2_HOST }}
+          username: ${{ secrets.EC2_USERNAME }}
+          key: ${{ secrets.EC2_SSH_KEY }}
+          script: |
+            sudo systemctl restart nginx
+      
