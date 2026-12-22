@@ -1,44 +1,4 @@
 
-# ---
-# # Demo workflow to understand GitHub Actions triggers
-
-# name: Demo Deployment
-
-# on:
-#   workflow_dispatch:
-
-#   schedule:
-#     - cron: '0 0 * * *'
-
-#   release:
-#     types: [published]
-
-#   issues:
-#     types: [opened]
-
-#   issue_comment:
-#     types: [created]
-
-#   fork:
-
-# jobs:
-#   demo:
-#     runs-on: ubuntu-latest
-
-#     steps:
-#       - name: Checkout Repository
-#         uses: actions/checkout@v4
-
-#       - name: Print Hello World
-#         run: echo "Hello World"
-
-#       - name: List Files
-#         run: ls -la
-
-#       - name: Print Current Directory
-#         run: pwd
-
-
 name: Deploy HTML to AWS EC2
 
 on:
@@ -54,18 +14,11 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
+      # Step 1: Checkout repository
       - name: Checkout Repository
         uses: actions/checkout@v4
 
-      - name: Copy index.html to EC2
-        uses: appleboy/scp-action@v0.1.7
-        with:
-          host: ${{ secrets.EC2_HOST }}
-          username: ${{ secrets.EC2_USERNAME }}
-          key: ${{ secrets.EC2_SSH_KEY }}
-          source: "index.html"
-          target: "/tmp/"
-
+      # Step 2: Test SSH connectivity
       - name: Test EC2 SSH Connectivity
         env:
           EC2_HOST: ${{ secrets.EC2_HOST }}
@@ -79,31 +32,37 @@ jobs:
           echo "Testing EC2 port 22:"
           nc -vz -w 10 "$EC2_HOST" 22
 
+      # Step 3: Copy index.html to EC2
+      - name: Copy index.html to EC2
+        uses: appleboy/scp-action@v0.1.7
+        with:
+          host: ${{ secrets.EC2_HOST }}
+          username: ${{ secrets.EC2_USERNAME }}
+          key: ${{ secrets.EC2_SSH_KEY }}
+          port: 22
+          source: "index.html"
+          target: "/tmp/"
+
+      # Step 4: Move file to web directory
       - name: Move file to web directory
         uses: appleboy/ssh-action@v1.2.0
         with:
           host: ${{ secrets.EC2_HOST }}
           username: ${{ secrets.EC2_USERNAME }}
           key: ${{ secrets.EC2_SSH_KEY }}
+          port: 22
           script: |
             sudo mv /tmp/index.html /var/www/index.html
-            sudo chmod 644 /var/www/index.html'
-      - name: Restart Nginx Server
+            sudo chmod 644 /var/www/index.html
+
+      # Step 5: Verify deployment
+      - name: Verify Deployment
         uses: appleboy/ssh-action@v1.2.0
         with:
           host: ${{ secrets.EC2_HOST }}
           username: ${{ secrets.EC2_USERNAME }}
           key: ${{ secrets.EC2_SSH_KEY }}
+          port: 22
           script: |
-            sudo systemctl restart nginx
-      
-
-      - name: Print Hello World
-        run: echo "Hello World"
-  
-      - name: List Files
-        run: ls -la
-
-      - name: Print Current Directory
-        run: pwd
-
+            ls -l /var/www/index.html
+            echo "Deployment completed successfully!"
