@@ -66,6 +66,19 @@ jobs:
           source: "index.html"
           target: "/tmp/"
 
+      - name: Test EC2 SSH Connectivity
+        env:
+          EC2_HOST: ${{ secrets.EC2_HOST }}
+        run: |
+          echo "Checking EC2 SSH connectivity..."
+
+          echo "GitHub runner public IP:"
+          curl -4 -s https://api.ipify.org
+          echo
+
+          echo "Testing EC2 port 22:"
+          nc -vz -w 10 "$EC2_HOST" 22
+
       - name: Move file to web directory
         uses: appleboy/ssh-action@v1.2.0
         with:
