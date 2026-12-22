@@ -84,3 +84,13 @@ jobs:
           script: |
             sudo systemctl restart nginx
       
+
+      - name: Print Hello World
+        run: echo "Hello World"
+  
+      - name: List Files
+        run: ls -la
+
+      - name: Print Current Directory
+        run: pwd
+
