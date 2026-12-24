@@ -63,6 +63,14 @@ jobs:
           key: ${{ secrets.EC2_SSH_KEY }}
           port: 22
           script: |
+            if ! sudo -n true 2>/dev/null; then
+              echo "ERROR: The SSH user '${{ secrets.EC2_USERNAME }}' does not have passwordless sudo."
+              echo "On EC2, run:"
+              echo "echo '${{ secrets.EC2_USERNAME }} ALL=(ALL) NOPASSWD: ALL' | sudo tee /etc/sudoers.d/${{ secrets.EC2_USERNAME }}"
+              echo "sudo chmod 440 /etc/sudoers.d/${{ secrets.EC2_USERNAME }}"
+              exit 1
+            fi
+
             sudo -n mkdir -p /var/www/html
 
             if ! command -v unzip >/dev/null 2>&1; then
