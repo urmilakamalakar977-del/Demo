@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard</title>
+    <style>
+        :root {
+            --sidebar: #111827;
+            --primary: #2563eb;
+            --background: #f3f4f6;
+            --card: #ffffff;
+            --text: #1f2937;
+            --muted: #6b7280;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+        }
+
+        body {
+            min-height: 100vh;
+            font-family: Arial, sans-serif;
+            color: var(--text);
+            background: var(--background);
+        }
+
+        .layout {
+            display: grid;
+            grid-template-columns: 220px 1fr;
+            min-height: 100vh;
+        }
+
+        .sidebar {
+            padding: 24px 16px;
+            color: white;
+            background: var(--sidebar);
+        }
+
+        .brand {
+            margin: 0 8px 32px;
+            font-size: 20px;
+            font-weight: 700;
+        }
+
+        .nav a {
+            display: block;
+            margin-bottom: 8px;
+            padding: 11px 12px;
+            border-radius: 8px;
+            color: #d1d5db;
+            text-decoration: none;
+        }
+
+        .nav a.active,
+        .nav a:hover {
+            color: white;
+            background: #1f2937;
+        }
+
+        main {
+            padding: 32px;
+        }
+
+        header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 24px;
+        }
+
+        .avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--primary);
+            color: white;
+            display: grid;
+            place-items: center;
+            font-weight: 700;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        .card {
+            padding: 20px;
+            border-radius: 12px;
+            background: var(--card);
+            box-shadow: 0 2px 8px rgb(0 0 0 / 6%);
+        }
+
+        .card-label {
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        .card-value {
+            margin-top: 8px;
+            font-size: 28px;
+            font-weight: 700;
+        }
+
+        .table-card {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            margin-top: 16px;
+            border-collapse: collapse;
+        }
+
+        th,
+        td {
+            padding: 12px 8px;
+            border-bottom: 1px solid #e5e7eb;
+            text-align: left;
+        }
+
+        th {
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 4px 9px;
+            border-radius: 999px;
+            color: #166534;
+            background: #dcfce7;
+            font-size: 12px;
+        }
+
+        @media (max-width: 700px) {
+            .layout {
+                grid-template-columns: 1fr;
+            }
+
+            .sidebar {
+                padding: 16px;
+            }
+
+            .brand {
+                margin-bottom: 12px;
+            }
+
+            .nav {
+                display: flex;
+                gap: 6px;
+                overflow-x: auto;
+            }
+
+            .nav a {
+                white-space: nowrap;
+            }
+
+            main {
+                padding: 20px 16px;
+            }
+
+            .stats {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="layout">
+        <aside class="sidebar">
+            <div class="brand">My Dashboard</div>
+            <nav class="nav" aria-label="Main navigation">
+                <a class="active" href="#">Overview</a>
+                <a href="#">Analytics</a>
+                <a href="#">Customers</a>
+                <a href="#">Settings</a>
+            </nav>
+        </aside>
+
+        <main>
+            <header>
+                <h1>Overview</h1>
+                <div class="avatar" aria-label="User profile">U</div>
+            </header>
+
+            <section class="stats" aria-label="Summary statistics">
+                <article class="card">
+                    <p class="card-label">Revenue</p>
+                    <p class="card-value">$24,500</p>
+                </article>
+                <article class="card">
+                    <p class="card-label">Customers</p>
+                    <p class="card-value">1,240</p>
+                </article>
+                <article class="card">
+                    <p class="card-label">Orders</p>
+                    <p class="card-value">320</p>
+                </article>
+            </section>
+
+            <section class="card table-card">
+                <h2>Recent Orders</h2>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Order</th>
+                            <th>Customer</th>
+                            <th>Amount</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>#1001</td>
+                            <td>John Smith</td>
+                            <td>$250</td>
+                            <td><span class="status">Completed</span></td>
+                        </tr>
+                        <tr>
+                            <td>#1002</td>
+                            <td>Sarah Jones</td>
+                            <td>$180</td>
+                            <td><span class="status">Completed</span></td>
+                        </tr>
+                        <tr>
+                            <td>#1003</td>
+                            <td>Mike Brown</td>
+                            <td>$420</td>
+                            <td><span class="status">Completed</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+        </main>
+    </div>
+</body>
+</html>

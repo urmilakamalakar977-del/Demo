@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nova - Modern Solutions</title>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --dark: #111827;
+            --muted: #6b7280;
+            --light: #f8fafc;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            color: var(--dark);
+            background: white;
+        }
+
+        .container {
+            width: min(1120px, calc(100% - 40px));
+            margin: auto;
+        }
+
+        nav {
+            height: 72px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            color: var(--primary);
+            font-size: 22px;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 28px;
+        }
+
+        .nav-links a {
+            color: var(--dark);
+            text-decoration: none;
+        }
+
+        .button {
+            display: inline-block;
+            padding: 11px 18px;
+            border-radius: 8px;
+            border: none;
+            color: white;
+            background: var(--primary);
+            text-decoration: none;
+            font-weight: 700;
+        }
+
+        .hero {
+            min-height: 520px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: center;
+            gap: 48px;
+        }
+
+        .hero h1 {
+            max-width: 620px;
+            font-size: clamp(42px, 6vw, 68px);
+            line-height: 1.05;
+        }
+
+        .hero p {
+            max-width: 520px;
+            margin: 20px 0 28px;
+            color: var(--muted);
+            font-size: 18px;
+            line-height: 1.7;
+        }
+
+        .hero-art {
+            min-height: 360px;
+            border-radius: 24px;
+            background:
+                linear-gradient(135deg, rgb(37 99 235 / 95%), rgb(96 165 250 / 75%)),
+                var(--primary);
+            display: grid;
+            place-items: center;
+            color: white;
+            font-size: 72px;
+            font-weight: 700;
+            box-shadow: 0 24px 60px rgb(37 99 235 / 22%);
+        }
+
+        .features {
+            padding: 72px 0;
+            background: var(--light);
+        }
+
+        .section-heading {
+            margin-bottom: 32px;
+            text-align: center;
+        }
+
+        .section-heading p {
+            margin-top: 8px;
+            color: var(--muted);
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .feature {
+            padding: 24px;
+            border: 1px solid #e5e7eb;
+            border-radius: 12px;
+            background: white;
+        }
+
+        .feature-icon {
+            width: 42px;
+            height: 42px;
+            margin-bottom: 16px;
+            border-radius: 10px;
+            background: #dbeafe;
+            color: var(--primary);
+            display: grid;
+            place-items: center;
+            font-weight: 700;
+        }
+
+        .feature p {
+            margin-top: 8px;
+            color: var(--muted);
+            line-height: 1.6;
+        }
+
+        footer {
+            padding: 24px 0;
+            color: var(--muted);
+            text-align: center;
+        }
+
+        @media (max-width: 760px) {
+            .container {
+                width: min(100% - 32px, 1120px);
+            }
+
+            .nav-links a:not(.button) {
+                display: none;
+            }
+
+            .hero {
+                grid-template-columns: 1fr;
+                padding: 48px 0;
+            }
+
+            .hero-art {
+                min-height: 280px;
+            }
+
+            .feature-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="container">
+        <nav aria-label="Main navigation">
+            <a class="logo" href="#">Nova</a>
+            <div class="nav-links">
+                <a href="#features">Features</a>
+                <a href="#about">About</a>
+                <a class="button" href="login.html">Login</a>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero container">
+            <div>
+                <h1>Build better experiences.</h1>
+                <p>We create simple, modern solutions that help your ideas grow and your customers succeed.</p>
+                <a class="button" href="#features">Explore Now</a>
+            </div>
+            <div class="hero-art" aria-label="Nova illustration">N</div>
+        </section>
+
+        <section class="features" id="features">
+            <div class="container">
+                <div class="section-heading">
+                    <h2>Everything you need</h2>
+                    <p>Simple tools for modern teams.</p>
+                </div>
+                <div class="feature-grid">
+                    <article class="feature">
+                        <div class="feature-icon">01</div>
+                        <h3>Fast Setup</h3>
+                        <p>Get started quickly with a clear and easy workflow.</p>
+                    </article>
+                    <article class="feature">
+                        <div class="feature-icon">02</div>
+                        <h3>Easy to Use</h3>
+                        <p>Enjoy a clean interface designed for everyday work.</p>
+                    </article>
+                    <article class="feature">
+                        <div class="feature-icon">03</div>
+                        <h3>Built to Grow</h3>
+                        <p>Flexible features that scale with your goals.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer id="contact">
+        <div class="container">&copy; 2026 Nova. All rights reserved.</div>
+    </footer>
+</body>
+</html>
