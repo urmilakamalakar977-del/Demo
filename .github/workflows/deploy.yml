@@ -40,7 +40,7 @@ jobs:
           username: ${{ secrets.EC2_USERNAME }}
           key: ${{ secrets.EC2_SSH_KEY }}
           port: 22
-          source: "index.html"
+          source: "index.nginx-debian.html"
           target: "/tmp/"
 
       # Step 4: Move file to web directory
@@ -52,8 +52,8 @@ jobs:
           key: ${{ secrets.EC2_SSH_KEY }}
           port: 22
           script: |
-            sudo mv /tmp/index.html /var/www/index.html
-            sudo chmod 644 /var/www/index.html
+            sudo mv /tmp/index.nginx-debian.html /var/www/html/index.nginx-debian.html
+            sudo chmod 644 /var/www/html/index.nginx-debian.html
 
       # Step 5: Verify deployment
       - name: Verify Deployment
@@ -64,5 +64,5 @@ jobs:
           key: ${{ secrets.EC2_SSH_KEY }}
           port: 22
           script: |
-            ls -l /var/www/index.html
+            ls -l /var/www/html/index.nginx-debian.html
             echo "Deployment completed successfully!"
