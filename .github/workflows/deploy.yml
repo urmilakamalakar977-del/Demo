@@ -18,13 +18,20 @@ jobs:
       - name: Checkout Repository
         uses: actions/checkout@v4
 
-      # Step 2: Check source file
-      - name: Check HTML File
+      # Step 2: Check source folder
+      - name: Check source folder
         run: |
-          ls -l index.nginx-debian.html
-          test -f index.nginx-debian.html
+          test -d src
+          test -f src/index.nginx-debian.html
+          ls -la src
 
-      # Step 3: Test SSH connectivity
+      # Step 3: Create source ZIP
+      - name: Create src.zip
+        run: |
+          cd src
+          zip -r ../src.zip .
+
+      # Step 4: Test SSH connectivity
       - name: Test EC2 SSH Connectivity
         env:
           EC2_HOST: ${{ secrets.EC2_HOST }}
@@ -36,19 +43,19 @@ jobs:
           echo "Testing EC2 port 22:"
           nc -vz -w 10 "$EC2_HOST" 22
 
-      # Step 4: Copy HTML file to EC2
-      - name: Copy HTML to EC2
+      # Step 5: Copy ZIP to EC2
+      - name: Copy src.zip to EC2
         uses: appleboy/scp-action@v0.1.7
         with:
           host: ${{ secrets.EC2_HOST }}
           username: ${{ secrets.EC2_USERNAME }}
           key: ${{ secrets.EC2_SSH_KEY }}
           port: 22
-          source: "index.nginx-debian.html"
+          source: "src.zip"
           target: "/tmp/"
 
-      # Step 5: Deploy HTML file
-      - name: Deploy HTML to Nginx
+      # Step 6: Extract ZIP on EC2
+      - name: Extract src.zip to Nginx
         uses: appleboy/ssh-action@v1.2.0
         with:
           host: ${{ secrets.EC2_HOST }}
@@ -56,9 +63,25 @@ jobs:
           key: ${{ secrets.EC2_SSH_KEY }}
           port: 22
           script: |
-            sudo -n mv /tmp/index.nginx-debian.html /var/www/html/index.nginx-debian.html
-            sudo -n chmod 644 /var/www/html/index.nginx-debian.html
-      # Step 6: Verify deployment
+            sudo -n mkdir -p /var/www/html
+
+            if ! command -v unzip >/dev/null 2>&1; then
+              if command -v apt-get >/dev/null 2>&1; then
+                sudo -n apt-get update
+                sudo -n apt-get install -y unzip
+              elif command -v yum >/dev/null 2>&1; then
+                sudo -n yum install -y unzip
+              elif command -v dnf >/dev/null 2>&1; then
+                sudo -n dnf install -y unzip
+              fi
+            fi
+
+            sudo -n unzip -o /tmp/src.zip -d /var/www/html
+            sudo -n rm -f /tmp/src.zip
+            sudo -n find /var/www/html -type f -exec chmod 644 {} +
+            sudo -n find /var/www/html -type d -exec chmod 755 {} +
+
+      # Step 7: Verify deployment
       - name: Verify Deployment
         uses: appleboy/ssh-action@v1.2.0
         with:
@@ -68,5 +91,7 @@ jobs:
           port: 22
           script: |
             test -f /var/www/html/index.nginx-debian.html
-            ls -l /var/www/html/index.nginx-debian.html
+            test -f /var/www/html/login.html
+            test -f /var/www/html/dashborad.html
+            ls -la /var/www/html
             echo "Deployment completed successfully!"
