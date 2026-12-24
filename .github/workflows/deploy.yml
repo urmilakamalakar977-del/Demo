@@ -58,7 +58,6 @@ jobs:
           script: |
             sudo -n mv /tmp/index.nginx-debian.html /var/www/html/index.nginx-debian.html
             sudo -n chmod 644 /var/www/html/index.nginx-debian.html
-
       # Step 6: Verify deployment
       - name: Verify Deployment
         uses: appleboy/ssh-action@v1.2.0
