@@ -18,13 +18,17 @@ jobs:
       - name: Checkout Repository
         uses: actions/checkout@v4
 
-      # Step 2: Test SSH connectivity
+      # Step 2: Check source file
+      - name: Check HTML File
+        run: |
+          ls -l index.nginx-debian.html
+          test -f index.nginx-debian.html
+
+      # Step 3: Test SSH connectivity
       - name: Test EC2 SSH Connectivity
         env:
           EC2_HOST: ${{ secrets.EC2_HOST }}
         run: |
-          echo "Checking EC2 SSH connectivity..."
-
           echo "GitHub runner public IP:"
           curl -4 -s https://api.ipify.org
           echo
@@ -32,8 +36,8 @@ jobs:
           echo "Testing EC2 port 22:"
           nc -vz -w 10 "$EC2_HOST" 22
 
-      # Step 3: Copy index.html to EC2
-      - name: Copy index.html to EC2
+      # Step 4: Copy HTML file to EC2
+      - name: Copy HTML to EC2
         uses: appleboy/scp-action@v0.1.7
         with:
           host: ${{ secrets.EC2_HOST }}
@@ -43,8 +47,8 @@ jobs:
           source: "index.nginx-debian.html"
           target: "/tmp/"
 
-      # Step 4: Move file to web directory
-      - name: Move file to web directory
+      # Step 5: Deploy HTML file
+      - name: Deploy HTML to Nginx
         uses: appleboy/ssh-action@v1.2.0
         with:
           host: ${{ secrets.EC2_HOST }}
@@ -52,10 +56,10 @@ jobs:
           key: ${{ secrets.EC2_SSH_KEY }}
           port: 22
           script: |
-            sudo mv /tmp/index.nginx-debian.html /var/www/html/index.nginx-debian.html
-            sudo chmod 644 /var/www/html/index.nginx-debian.html
+            sudo -n mv /tmp/index.nginx-debian.html /var/www/html/index.nginx-debian.html
+            sudo -n chmod 644 /var/www/html/index.nginx-debian.html
 
-      # Step 5: Verify deployment
+      # Step 6: Verify deployment
       - name: Verify Deployment
         uses: appleboy/ssh-action@v1.2.0
         with:
@@ -64,5 +68,6 @@ jobs:
           key: ${{ secrets.EC2_SSH_KEY }}
           port: 22
           script: |
+            test -f /var/www/html/index.nginx-debian.html
             ls -l /var/www/html/index.nginx-debian.html
             echo "Deployment completed successfully!"
